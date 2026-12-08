@@ -1,0 +1,17 @@
+name = "lurk"
+main = "worker.js"
+compatibility_date = "2025-02-01"
+compatibility_flags = ["nodejs_compat"]
+
+
+[ai]
+binding = "AI"
+
+[durable_objects]
+bindings = [
+  { name = "WEBSITE_QUEUE", class_name = "WebsiteQueue" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["WebsiteQueue"]

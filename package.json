@@ -1,0 +1,16 @@
+{
+  "name": "lurk",
+  "version": "1.0.0",
+  "description": "Telegram bot that checks websites for phishing and other risks",
+  "private": true,
+  "type": "module",
+  "main": "worker.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}
