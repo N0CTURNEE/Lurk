@@ -1,4 +1,3 @@
-// فقط آدرس‌های عمومی http/https؛ هر Redirect دوباره بررسی می‌شود
 export function isPublicUrl(raw) {
   let u;
   try { u = new URL(raw); } catch { return false; }
