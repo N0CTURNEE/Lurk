@@ -6,7 +6,6 @@ export function handleMessage(update) {
   const firstName = message.from?.first_name || "there";
   const text = message.text.trim();
 
-  // START
   if (text === "/start") {
 
     return {
