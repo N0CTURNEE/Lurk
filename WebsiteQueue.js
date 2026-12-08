@@ -4,11 +4,10 @@ export class WebsiteQueue {
   constructor(state, env) {
     this.state = state;
     this.env = env;
-    this.TELEGRAM_LIMIT = 4000; // حاشیه امن زیر 4096
+    this.TELEGRAM_LIMIT = 4000; 
   }
 
   async sendMessage(chatId, text) {
-    // تضمین عدم عبور از محدودیت تلگرام
     if (text.length > this.TELEGRAM_LIMIT) {
       text = text.slice(0, this.TELEGRAM_LIMIT - 50) + "\n\n⚠️ Output truncated due to Telegram limit.";
     }
@@ -77,10 +76,8 @@ export class WebsiteQueue {
       html = await safeFetchText(data.url);
       if (html) indicators = this.extractIndicators(html, data.url);
     } catch (e) {
-      // ignore fetch error, AI will still analyze URL
     }
 
-    // کاهش شدید حجم HTML برای جلوگیری از پرامپت طولانی
     const trimmedHtml = html.slice(0, 2000);
 
     const safeBrowsing = await this.checkSafeBrowsing(data.url);
@@ -131,7 +128,6 @@ HTML Snippet: ${trimmedHtml}`;
 
       let output = ai.response || "⚠️ AI analysis failed.";
 
-      // تضمین نهایی محدودیت
       if (output.length > this.TELEGRAM_LIMIT) {
         output = output.slice(0, this.TELEGRAM_LIMIT - 50) + "\n\n⚠️ Output truncated due to Telegram limit.";
       }
@@ -155,7 +151,6 @@ HTML Snippet: ${trimmedHtml}`;
     if (recent.length >= 5) return new Response("Too Many Requests", { status: 429 });
     await this.state.storage.put(rateKey, [...recent, now]);
 
-    // کار در storage ذخیره و با alarm اجرا می‌شود تا نیمه‌کاره رها نشود
     await this.state.storage.put(`job:${now}:${crypto.randomUUID()}`, { chat_id: body.chat_id, url: body.url });
     if ((await this.state.storage.getAlarm()) === null) await this.state.storage.setAlarm(now);
     return new Response("Queued");
