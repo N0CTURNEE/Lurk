@@ -17,61 +17,53 @@ export function handleMessage(update) {
 ‼️ I can help you detect suspicious websites and analyze potential threats quickly and safely.\n\n
 ⚠️ Simply send me a URL, and I will scan it for phishing, malware, and other online risks.\n\n
 💡 Stay safe online with my guidance and instant website checks!`,
-      showKeyboard: true // منوی اصلی با دو دکمه
+      showKeyboard: true 
     };
   }
 
-  // START WEBSITE CHECK
   if (text === "🔎 Check Website") {
 
     return {
       chat_id: chatId,
       reply: "Please send the website URL you want to analyze.",
-      showCancel: true // فقط دکمه Cancel نمایش داده شود
+      showCancel: true 
     };
   }
 
-  // ABOUT DEVELOPER
   if (text === "👨‍💻 About Dev") {
     return {
       chat_id: chatId,
       reply: `💡 Hey ${firstName}!\n\n
 I'm the developer of Lurk. You can check out my projects on GitHub or contact me on Telegram for any questions or suggestions.\n\n
-GitHub: https://github.com/matinebadi\n
+GitHub: https://github.com/N0CTURNEE\n
 Telegram: https://t.me/Matineai\n\n
 ‼️ Feel free to reach out anytime!`
     };
   }
 
-  // CANCEL PROCESS
   if (text === "❌ Cancel") {
 
     return {
       chat_id: chatId,
       reply: "Operation canceled. Back to the main menu.",
-      showKeyboard: true // بازگشت به منوی اصلی با دو دکمه
+      showKeyboard: true 
     };
   }
 
-  // URL RECEIVED
   if (/^https?:\/\//i.test(text)) {
     return { chat_id: chatId, url: text };
   }
 
-  // UNKNOWN INPUT
   return { chat_id: chatId, reply: "Unknown input. Please use the menu commands." };
 }
 
 
-// SEND MESSAGE FUNCTION
 export async function sendMessage(chatId, text, token, showCancel = false) {
   let keyboard;
 
   if (showCancel) {
-    // فقط دکمه Cancel
     keyboard = [[{ text: "❌ Cancel" }]];
   } else {
-    // منوی اصلی با دو دکمه
     keyboard = [[{ text: "🔎 Check Website" }, { text: "👨‍💻 About Dev" }]];
   }
 
@@ -86,7 +78,6 @@ export async function sendMessage(chatId, text, token, showCancel = false) {
   });
 }
 
-// SEND GIF FUNCTION
 export async function sendGif(chatId, gifUrl, token, caption = "", showKeyboard = false) {
   const payload = { chat_id: chatId, animation: gifUrl };
   if (caption) payload.caption = caption;
@@ -106,7 +97,6 @@ export async function sendGif(chatId, gifUrl, token, caption = "", showKeyboard 
   });
 }
 
-// SEND PHOTO FUNCTION
 export async function sendPhoto(chatId, buffer, token, caption = "Website screenshot is received, analysis in progress...") {
   const form = new FormData();
   form.append("chat_id", chatId);
